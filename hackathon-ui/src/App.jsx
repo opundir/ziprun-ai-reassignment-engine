@@ -58,20 +58,26 @@ function App() {
 
   async function refreshAll() {
     try {
-      const [healthResult, agentResult, orderResult, suggestionResult] = await Promise.all([
-        request('/actuator/health'),
+      const healthResult = await request('/actuator/health');
+      setHealth(healthResult.status === 'UP' ? 'up' : 'down');
+    } catch (error) {
+      setHealth('down');
+      log(`Health check failed: ${error.message}`, 'error');
+      return;
+    }
+
+    try {
+      const [agentResult, orderResult, suggestionResult] = await Promise.all([
         request('/agents'),
         request('/orders'),
         request('/suggestions?status=PENDING')
       ]);
 
-      setHealth(healthResult.status === 'UP' ? 'up' : 'down');
       setAgents(agentResult);
       setOrders(orderResult);
       setSuggestions(suggestionResult);
     } catch (error) {
-      setHealth('down');
-      log(`Refresh failed: ${error.message}`, 'error');
+      log(`Data refresh failed: ${error.message}`, 'error');
     }
   }
 

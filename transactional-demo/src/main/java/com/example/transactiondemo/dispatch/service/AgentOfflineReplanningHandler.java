@@ -49,14 +49,35 @@ public class AgentOfflineReplanningHandler {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void handleAgentOffline(AgentOfflineEvent event) {
-        List<Order> affectedOrders = orderRepository.findByAssignedAgentIdAndStatus(event.agentId(), OrderStatus.ASSIGNED);
+        rejectStaleSuggestionsRecommendedTo(event.agentId());
+
+        List<Order> affectedOrders = orderRepository.findByAssignedAgentIdAndStatusIn(
+                event.agentId(),
+                List.of(OrderStatus.ASSIGNED, OrderStatus.REASSIGNMENT_PENDING)
+        );
         if (affectedOrders.isEmpty()) {
-            log.info("No assigned orders affected by offline agent {}", event.agentId());
+            log.info("No active orders affected by offline agent {}", event.agentId());
             return;
         }
 
         for (Order order : affectedOrders) {
             createReplanSuggestion(order, event.agentId());
+        }
+    }
+
+    private void rejectStaleSuggestionsRecommendedTo(String offlineAgentId) {
+        List<ReassignmentSuggestion> staleSuggestions = suggestionRepository.findByRecommendedAgentIdAndStatus(
+                offlineAgentId,
+                SuggestionStatus.PENDING
+        );
+
+        for (ReassignmentSuggestion suggestion : staleSuggestions) {
+            suggestion.reject();
+            Order order = suggestion.getOrder();
+            if (order.getStatus() == OrderStatus.REASSIGNMENT_PENDING
+                    && order.getAssignedAgent().getStatus() == AgentStatus.OFFLINE) {
+                createReplanSuggestion(order, order.getAssignedAgent().getId());
+            }
         }
     }
 

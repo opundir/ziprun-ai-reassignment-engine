@@ -11,5 +11,13 @@ public interface ReassignmentSuggestionRepository extends JpaRepository<Reassign
 
     List<ReassignmentSuggestion> findByStatus(SuggestionStatus status);
 
+    List<ReassignmentSuggestion> findByRecommendedAgentIdAndStatus(String recommendedAgentId, SuggestionStatus status);
+
+    List<ReassignmentSuggestion> findByOrderAssignedAgentIdAndStatusAndTriggerReason(
+            String assignedAgentId,
+            SuggestionStatus status,
+            TriggerReason triggerReason
+    );
+
     boolean existsByOrderIdAndStatusAndTriggerReason(String orderId, SuggestionStatus status, TriggerReason triggerReason);
 }

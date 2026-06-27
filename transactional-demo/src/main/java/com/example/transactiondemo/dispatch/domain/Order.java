@@ -101,6 +101,10 @@ public class Order {
         this.status = OrderStatus.REASSIGNMENT_PENDING;
     }
 
+    public void markAssigned() {
+        this.status = OrderStatus.ASSIGNED;
+    }
+
     public void reassignTo(Agent agent) {
         this.assignedAgent = agent;
         this.status = OrderStatus.REASSIGNED;

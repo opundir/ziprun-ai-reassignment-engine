@@ -60,8 +60,25 @@ public class DispatchService {
         agent.setStatus(status);
         if (previousStatus != AgentStatus.OFFLINE && status == AgentStatus.OFFLINE) {
             eventPublisher.publishEvent(new AgentOfflineEvent(agent.getId()));
+        } else if (previousStatus == AgentStatus.OFFLINE && status != AgentStatus.OFFLINE) {
+            closeOfflineSuggestionsForRecoveredAgent(agent.getId());
         }
         return AgentResponse.from(agent);
+    }
+
+    private void closeOfflineSuggestionsForRecoveredAgent(String agentId) {
+        List<ReassignmentSuggestion> suggestions = suggestionRepository.findByOrderAssignedAgentIdAndStatusAndTriggerReason(
+                agentId,
+                SuggestionStatus.PENDING,
+                TriggerReason.AGENT_OFFLINE
+        );
+
+        for (ReassignmentSuggestion suggestion : suggestions) {
+            suggestion.reject();
+            if (suggestion.getOrder().getStatus() == OrderStatus.REASSIGNMENT_PENDING) {
+                suggestion.getOrder().markAssigned();
+            }
+        }
     }
 
     @Transactional
@@ -157,6 +174,11 @@ public class DispatchService {
         }
 
         if (status == SuggestionStatus.ACCEPTED) {
+            if (suggestion.getRecommendedAgent().getStatus() != AgentStatus.AVAILABLE) {
+                throw new InvalidDispatchOperationException(
+                        "Recommended agent is no longer available: " + suggestion.getRecommendedAgent().getId()
+                );
+            }
             suggestion.accept();
             suggestion.getOrder().reassignTo(suggestion.getRecommendedAgent());
         } else {
