@@ -11,12 +11,14 @@ import com.example.transactiondemo.dispatch.dto.AgentResponse;
 import com.example.transactiondemo.dispatch.dto.CreateOrderRequest;
 import com.example.transactiondemo.dispatch.dto.OrderResponse;
 import com.example.transactiondemo.dispatch.dto.SuggestionResponse;
+import com.example.transactiondemo.dispatch.event.AgentOfflineEvent;
 import com.example.transactiondemo.dispatch.repository.AgentRepository;
 import com.example.transactiondemo.dispatch.repository.OrderRepository;
 import com.example.transactiondemo.dispatch.repository.ReassignmentSuggestionRepository;
 import com.example.transactiondemo.dispatch.routing.RoutingContext;
 import com.example.transactiondemo.dispatch.routing.RoutingRecommendation;
 import com.example.transactiondemo.dispatch.routing.RoutingStrategyRegistry;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,14 +32,17 @@ public class DispatchService {
     private final OrderRepository orderRepository;
     private final ReassignmentSuggestionRepository suggestionRepository;
     private final RoutingStrategyRegistry routingStrategyRegistry;
+    private final ApplicationEventPublisher eventPublisher;
 
     public DispatchService(AgentRepository agentRepository, OrderRepository orderRepository,
                            ReassignmentSuggestionRepository suggestionRepository,
-                           RoutingStrategyRegistry routingStrategyRegistry) {
+                           RoutingStrategyRegistry routingStrategyRegistry,
+                           ApplicationEventPublisher eventPublisher) {
         this.agentRepository = agentRepository;
         this.orderRepository = orderRepository;
         this.suggestionRepository = suggestionRepository;
         this.routingStrategyRegistry = routingStrategyRegistry;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional(readOnly = true)
@@ -51,7 +56,11 @@ public class DispatchService {
     @Transactional
     public AgentResponse updateAgentStatus(String agentId, AgentStatus status) {
         Agent agent = getAgent(agentId);
+        AgentStatus previousStatus = agent.getStatus();
         agent.setStatus(status);
+        if (previousStatus != AgentStatus.OFFLINE && status == AgentStatus.OFFLINE) {
+            eventPublisher.publishEvent(new AgentOfflineEvent(agent.getId()));
+        }
         return AgentResponse.from(agent);
     }
 

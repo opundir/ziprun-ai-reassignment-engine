@@ -8,7 +8,10 @@ export default defineConfig({
     strictPort: false,
     proxy: {
       '/api': 'http://localhost:8080',
-      '/actuator': 'http://localhost:8080'
+      '/actuator': 'http://localhost:8080',
+      '/agents': 'http://localhost:8080',
+      '/orders': 'http://localhost:8080',
+      '/suggestions': 'http://localhost:8080'
     }
   }
 });
