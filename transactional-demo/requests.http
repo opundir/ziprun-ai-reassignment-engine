@@ -1,0 +1,42 @@
+### Health check
+GET http://localhost:8080/actuator/health
+
+### List agents
+GET http://localhost:8080/agents
+
+### List all orders
+GET http://localhost:8080/orders
+
+### List assigned orders
+GET http://localhost:8080/orders?status=ASSIGNED
+
+### Create order
+POST http://localhost:8080/orders
+Content-Type: application/json
+
+{
+  "id": "ORD-009",
+  "description": "Flowers - Hebbal to Yelahanka",
+  "assignedAgentId": "AGT-002",
+  "zone": "Hebbal",
+  "weightClass": "LIGHT"
+}
+
+### Mark agent offline
+PATCH http://localhost:8080/agents/AGT-001/status
+Content-Type: application/json
+
+{
+  "status": "OFFLINE"
+}
+
+### List pending suggestions
+GET http://localhost:8080/suggestions?status=PENDING
+
+### Accept suggestion
+PATCH http://localhost:8080/suggestions/1
+Content-Type: application/json
+
+{
+  "status": "ACCEPTED"
+}

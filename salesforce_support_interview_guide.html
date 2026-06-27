@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salesforce Technical Support Engineer Interview Guide</title>
+  <style>
+    body {
+      font-family: Calibri, Arial, sans-serif;
+      margin: 36px;
+      color: #1f2937;
+      line-height: 1.45;
+      font-size: 12pt;
+    }
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24pt;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 16pt;
+      margin-top: 24px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+    h3 {
+      font-size: 13pt;
+      margin-top: 18px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    ul {
+      margin: 8px 0 10px 20px;
+    }
+    li {
+      margin: 4px 0;
+    }
+    .answer {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      margin: 8px 0 12px 0;
+    }
+    .tip {
+      background: #fefce8;
+      border-left: 4px solid #ca8a04;
+      padding: 10px 12px;
+      margin: 10px 0 12px 0;
+    }
+    .checklist {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      padding: 12px;
+      margin-top: 14px;
+    }
+    .small {
+      font-size: 10.5pt;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <h1>Salesforce Technical Support Engineer Interview Guide</h1>
+  <p>This guide covers managerial round answers, Salesforce admin concepts, and technical support troubleshooting answers at interview level.</p>
+
+  <h2>1. Tell Me About Yourself</h2>
+  <div class="answer">
+    I have experience in Salesforce administration and support, including user management, security configuration, reports, dashboards, automation, and issue troubleshooting. My strengths are structured root-cause analysis, clear communication with business users, and ownership until closure. I am interested in the Technical Support Engineer role because it combines Salesforce platform understanding with customer-facing problem solving, incident management, and cross-team coordination.
+  </div>
+
+  <h2>2. Why This Role / Why Salesforce Technical Support?</h2>
+  <div class="answer">
+    This role fits me because I enjoy troubleshooting production issues, understanding business impact, and resolving user problems quickly and accurately. Salesforce support is not only about configuration knowledge; it also requires prioritization, communication, and the ability to isolate the exact cause across security, automation, data, and integrations. That mix of technical depth and customer impact is what interests me.
+  </div>
+
+  <h2>3. Managerial Round Questions and Strong Answers</h2>
+
+  <h3>How do you handle multiple high-priority issues?</h3>
+  <div class="answer">
+    I prioritize based on business impact, number of affected users, production severity, and SLA commitments. First, I identify whether the issue is a complete outage, partial degradation, or user-specific problem. Then I communicate acknowledgment quickly, start parallel investigation where possible, and keep stakeholders updated with clear ETA or next steps. I do not treat every urgent request as equally urgent; I classify and manage them based on measurable impact.
+  </div>
+
+  <h3>How do you deal with an angry customer?</h3>
+  <div class="answer">
+    I first listen carefully without interrupting, acknowledge the impact, and avoid being defensive. Then I restate the issue to confirm understanding, explain the immediate next step, and keep communication factual and calm. The goal is not just technical resolution but also rebuilding confidence through timely updates and clear ownership.
+  </div>
+
+  <h3>What do you do when you do not know the answer?</h3>
+  <div class="answer">
+    I do not guess. I clarify the issue, collect logs or screenshots, check recent changes, attempt structured troubleshooting, and consult internal documentation or the appropriate team when needed. I keep the customer informed while I investigate. In support, credibility matters, so a disciplined escalation is better than an incorrect answer.
+  </div>
+
+  <h3>Tell me about a production issue you resolved</h3>
+  <div class="answer">
+    In one production issue, users were unable to update Case records after a release. I started by reproducing the problem, identifying the exact error, and comparing affected vs unaffected users. I found that a new validation rule was firing for a business scenario that had not been accounted for. I coordinated with the admin team, applied a safe fix, verified with impacted users, and documented the root cause and prevention steps. The key actions were fast triage, precise isolation, and controlled resolution.
+  </div>
+
+  <h3>How do you explain technical issues to non-technical stakeholders?</h3>
+  <div class="answer">
+    I avoid platform jargon initially. I explain the issue in terms of business effect, root cause, workaround, and ETA. For example, instead of saying “field-level security is blocking access,” I would say “the user does not currently have permission to view this field, and I am validating whether that access should be granted based on role and policy.”
+  </div>
+
+  <h3>How do you work with cross-functional teams?</h3>
+  <div class="answer">
+    I define the problem clearly, share evidence, separate assumptions from facts, and keep ownership of coordination. For support roles, cross-team effectiveness means making it easy for admins, developers, integration teams, and business users to act quickly without redoing the analysis.
+  </div>
+
+  <h2>4. Salesforce Admin Concepts You Must Know</h2>
+
+  <h3>Difference between Profile, Role, and Permission Set</h3>
+  <div class="answer">
+    Profile controls baseline permissions such as object access, tabs, apps, and many user capabilities. Role mainly affects record visibility through role hierarchy. Permission Set is used to extend permissions beyond profile without changing the baseline profile design. In practice, profile gives the base access and permission sets add extra access when needed.
+  </div>
+
+  <h3>What is OWD?</h3>
+  <div class="answer">
+    OWD means Organization-Wide Defaults. It defines the baseline record access level for users who do not own the record and are not granted access through role hierarchy, sharing rules, teams, or manual sharing. It is the starting point of the record-sharing model.
+  </div>
+
+  <h3>Role Hierarchy vs Sharing Rules</h3>
+  <div class="answer">
+    Role hierarchy opens access upward based on reporting hierarchy. Sharing rules open access horizontally based on record ownership or criteria. Role hierarchy is for managerial access, while sharing rules are for broader business access scenarios.
+  </div>
+
+  <h3>Difference between Page Layout and Record Type</h3>
+  <div class="answer">
+    Page layout controls what fields, sections, and buttons appear on the page. Record type controls business process, picklist values, and page layout assignment. Record type is used when different business scenarios need different processes or layouts.
+  </div>
+
+  <h3>Field-Level Security vs Page Layout</h3>
+  <div class="answer">
+    Field-level security controls whether the user can view or edit a field at all. Page layout only controls visibility on that page layout. If field-level security denies access, the field will not be visible even if it is present on the page layout.
+  </div>
+
+  <h3>Validation Rule</h3>
+  <div class="answer">
+    A validation rule ensures data quality by preventing record save when defined conditions are met. It returns an error message to the user. It is commonly used to enforce mandatory logic, format requirements, or cross-field consistency.
+  </div>
+
+  <h3>Workflow Rule vs Process Builder vs Flow</h3>
+  <div class="answer">
+    Workflow Rule is older and supports simple field updates, email alerts, tasks, and outbound messages. Process Builder is more advanced but is being replaced. Flow is the strategic automation tool in Salesforce and supports screen flows, record-triggered flows, scheduled logic, decisions, loops, and integrations. In current Salesforce practice, Flow is preferred for new automation.
+  </div>
+
+  <h3>Reports vs Dashboards</h3>
+  <div class="answer">
+    A report is the underlying data set. A dashboard is a visual representation of one or more reports. Reports are for data retrieval and filtering; dashboards are for monitoring KPIs visually.
+  </div>
+
+  <h3>Queues and Public Groups</h3>
+  <div class="answer">
+    Queues are used to own records such as Cases, Leads, or custom objects for shared workload handling. Public Groups are sets of users used for sharing rules, folders, and manual sharing. A queue is for work ownership; a public group is for access grouping.
+  </div>
+
+  <h3>Assignment Rules and Escalation Rules</h3>
+  <div class="answer">
+    Assignment rules automatically assign records, commonly Leads or Cases, based on criteria. Escalation rules move or escalate records when SLA or time-based conditions are met, typically for Case management.
+  </div>
+
+  <h2>5. Salesforce Support Troubleshooting Answers</h2>
+
+  <h3>A user cannot see a record. How do you troubleshoot?</h3>
+  <div class="answer">
+    I would check in this order: object access in profile or permission set, OWD for the object, role hierarchy, sharing rules, manual sharing, team membership if applicable, and ownership of the record. I would also verify whether the issue is record visibility only or object visibility overall. This approach isolates whether the problem is security model, sharing, or user permission related.
+  </div>
+
+  <h3>A user can see a record but cannot edit a field</h3>
+  <div class="answer">
+    I would check field-level security first, then page layout read-only settings, record type layout assignment, profile and permission set object permissions, validation rules, approval lock, and whether automation or Apex is enforcing restrictions. Field edit issues are usually caused by either FLS or business rules blocking updates.
+  </div>
+
+  <h3>A Flow is failing in production. What will you do?</h3>
+  <div class="answer">
+    I would reproduce the failure if possible, capture the exact error, check the Flow error email or debug details, identify whether the issue is data-dependent or configuration-dependent, review recent changes, and verify if a validation rule, required field, permission issue, or related record reference is causing the failure. If the impact is high, I would provide a workaround and coordinate a controlled fix.
+  </div>
+
+  <h3>Cases are not being assigned correctly</h3>
+  <div class="answer">
+    I would verify whether assignment rules are active, whether the correct rule entry order is configured, whether the case creation channel is triggering assignment logic, and whether any Flow, Process Builder, Apex trigger, or manual reassignment is overriding the result. I would also compare a working and non-working case to isolate the failing condition.
+  </div>
+
+  <h3>Email-to-Case is not working</h3>
+  <div class="answer">
+    I would check whether the routing address is verified, confirm that emails are reaching Salesforce, inspect email logs, verify case creation rules, check for blocked attachments or unsupported formats, and see whether automation is failing after case creation. I would also identify whether the issue is incoming email receipt or downstream processing after receipt.
+  </div>
+
+  <h3>Report data looks wrong</h3>
+  <div class="answer">
+    I would validate report type, filters, date range, row-level formulas, bucket fields, summary logic, and source record values. I would compare the report result with direct record-level checks to determine whether the issue is data quality or report configuration.
+  </div>
+
+  <h3>Users report performance issues</h3>
+  <div class="answer">
+    I would identify whether the slowness is page-specific, object-specific, user-specific, or org-wide. Then I would check page complexity, automation volume, large data volume impact, browser/network conditions, reports with heavy filters, and recent deployments. Performance troubleshooting starts with narrowing the scope, then identifying what changed.
+  </div>
+
+  <h3>A production deployment caused an issue. What are your steps?</h3>
+  <div class="answer">
+    I would first assess impact, stop further exposure if needed, identify the exact changed component, validate rollback or hotfix options, involve the right owner, and communicate status to stakeholders. After resolution, I would document root cause, missed test condition, and prevention controls such as better UAT, deployment validation, or monitoring.
+  </div>
+
+  <h2>6. Incident Handling Framework for Interview Answers</h2>
+  <div class="answer">
+    My standard production support approach is:
+    <ul>
+      <li>Acknowledge and classify the issue by severity and business impact.</li>
+      <li>Reproduce or validate the failure using exact evidence.</li>
+      <li>Identify the affected users, objects, process, and scope.</li>
+      <li>Check recent releases, automation, security, integrations, and data changes.</li>
+      <li>Provide workaround if immediate fix is not possible.</li>
+      <li>Communicate status clearly and regularly.</li>
+      <li>Fix, validate, monitor, and document the root cause.</li>
+    </ul>
+  </div>
+
+  <h2>7. Common Technical Questions with Interview-Level Answers</h2>
+
+  <h3>What is a Sandbox?</h3>
+  <div class="answer">
+    A Sandbox is a copy of the Salesforce production environment used for development, testing, and training. Common types are Developer, Developer Pro, Partial Copy, and Full Sandbox. They differ in storage and data availability.
+  </div>
+
+  <h3>How do you move changes from Sandbox to Production?</h3>
+  <div class="answer">
+    Common ways are Change Sets, DevOps tools, metadata API-based deployment, or managed release pipelines. In interview context, mention that the method depends on organization maturity, but the core principles are version control, testing, validation, deployment, and rollback planning.
+  </div>
+
+  <h3>What is Data Loader?</h3>
+  <div class="answer">
+    Data Loader is a client tool used to insert, update, upsert, delete, and export Salesforce records in bulk. It is mainly used for large-volume data operations.
+  </div>
+
+  <h3>What is a Connected App?</h3>
+  <div class="answer">
+    A Connected App is used to enable external systems to integrate securely with Salesforce using protocols such as OAuth. It controls authentication settings, scopes, and access policies.
+  </div>
+
+  <h3>What are Duplicate Rules and Matching Rules?</h3>
+  <div class="answer">
+    Matching rules define how Salesforce identifies similar records. Duplicate rules decide what action to take when a match is found, such as alerting or blocking the save.
+  </div>
+
+  <h2>8. Interview-Level Distinction Questions</h2>
+  <ul>
+    <li><strong>Profile vs Permission Set:</strong> baseline permissions vs additional permissions.</li>
+    <li><strong>Role vs Sharing Rule:</strong> vertical access via hierarchy vs horizontal access via criteria/ownership.</li>
+    <li><strong>Validation Rule vs Flow:</strong> validation blocks bad data; flow automates business logic.</li>
+    <li><strong>Report vs Dashboard:</strong> data set vs visual summary.</li>
+    <li><strong>Queue vs Public Group:</strong> work ownership vs access grouping.</li>
+  </ul>
+
+  <h2>9. Model Answers for HR / Managerial Questions</h2>
+
+  <h3>Why should we hire you?</h3>
+  <div class="answer">
+    You should hire me because I combine Salesforce platform understanding with a support mindset. I am comfortable troubleshooting access issues, automation failures, and data problems in a structured way. I also understand that support success is not only technical accuracy but also communication, ownership, and timely resolution.
+  </div>
+
+  <h3>What are your strengths?</h3>
+  <div class="answer">
+    My strengths are analytical troubleshooting, calm handling of production issues, clear communication with users, and ownership until closure. I am also disciplined in documenting root cause and prevention steps.
+  </div>
+
+  <h3>What is your weakness?</h3>
+  <div class="answer">
+    Earlier I used to spend too much time trying to solve everything myself before escalating. I improved this by defining decision points for escalation, so now I balance ownership with faster collaboration when an issue needs another team.
+  </div>
+
+  <h2>10. Short Closing Answer for “Any Questions for Us?”</h2>
+  <div class="answer">
+    Yes. I would like to understand how the support team is structured, what kinds of Salesforce issues are most common in this role, how success is measured for this position, and how the team collaborates with admins, developers, and business users during high-priority incidents.
+  </div>
+
+  <h2>11. Final Revision Checklist</h2>
+  <div class="checklist">
+    <ul>
+      <li>Prepare a 60-90 second self introduction.</li>
+      <li>Prepare one strong production issue example in STAR format.</li>
+      <li>Prepare one difficult customer example.</li>
+      <li>Revise security model: profile, permission set, role, OWD, sharing.</li>
+      <li>Revise automation: workflow, process builder, flow, validation rules.</li>
+      <li>Revise case management: assignment, escalation, queues, email-to-case.</li>
+      <li>Revise reports, dashboards, sandboxes, deployments, and Data Loader.</li>
+      <li>Practice troubleshooting answers out loud.</li>
+    </ul>
+  </div>
+
+  <p class="small">Prepared for Salesforce Technical Support Engineer interview practice.</p>
+</body>
+</html>

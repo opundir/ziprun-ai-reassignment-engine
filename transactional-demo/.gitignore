@@ -1,0 +1,6 @@
+target/
+.m2/
+.env
+.env.*
+*.local.properties
+application-local.properties

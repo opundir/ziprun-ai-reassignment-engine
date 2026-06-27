@@ -1,0 +1,288 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17191c;
+  background: #f5f1e9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0)),
+    #f5f1e9;
+}
+
+button {
+  min-height: 42px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #1e6b5f;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #18574e;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  background: #a7aaa4;
+}
+
+.shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+
+.status-band {
+  min-height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid rgba(23, 25, 28, 0.14);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #b54b27;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.health-pill {
+  min-width: 172px;
+  min-height: 40px;
+  border-radius: 999px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(23, 25, 28, 0.16);
+  background: white;
+  color: #5b5f65;
+  font-weight: 800;
+}
+
+.health-pill.up {
+  color: #19633a;
+  border-color: rgba(25, 99, 58, 0.28);
+}
+
+.health-pill.down {
+  color: #a23b23;
+  border-color: rgba(162, 59, 35, 0.28);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.panel {
+  border: 1px solid rgba(23, 25, 28, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.primary-panel {
+  padding: 20px;
+}
+
+.side-panel {
+  padding: 18px;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.panel-heading svg {
+  color: #1e6b5f;
+  margin-top: 2px;
+}
+
+.panel-heading p {
+  color: #646b73;
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.account-grid {
+  min-height: 126px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.account-card,
+.empty-state {
+  border: 1px solid rgba(23, 25, 28, 0.14);
+  border-radius: 8px;
+  background: #fbfaf7;
+}
+
+.account-card {
+  min-height: 116px;
+  padding: 16px;
+  display: grid;
+  align-content: space-between;
+}
+
+.account-card span {
+  color: #7b8087;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.account-card strong {
+  font-size: 22px;
+}
+
+.account-card em {
+  color: #b54b27;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.empty-state {
+  min-height: 116px;
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  color: #747980;
+  font-weight: 700;
+}
+
+.metric {
+  min-height: 112px;
+  border-bottom: 1px solid rgba(23, 25, 28, 0.12);
+  display: grid;
+  align-content: center;
+  gap: 8px;
+}
+
+.metric span,
+.endpoint-list span {
+  color: #646b73;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.metric strong {
+  color: #1e6b5f;
+  font-size: 34px;
+}
+
+.endpoint-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+code {
+  min-height: 32px;
+  border-radius: 6px;
+  padding: 7px 9px;
+  background: #efe8dc;
+  color: #303336;
+  font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+}
+
+.event-log {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.event-log > p,
+.event {
+  border: 1px solid rgba(23, 25, 28, 0.12);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 12px 14px;
+}
+
+.event {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.event span {
+  color: #72777e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.event.success p {
+  color: #19633a;
+}
+
+.event.error p {
+  color: #a23b23;
+}
+
+@media (max-width: 760px) {
+  .status-band,
+  .event {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workspace-grid,
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+}

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Salesforce Interview Handbook</title>
+  <style>
+    body {
+      font-family: Calibri, Arial, sans-serif;
+      margin: 34px;
+      color: #1f2937;
+      line-height: 1.45;
+      font-size: 11.5pt;
+    }
+    h1, h2, h3 {
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 24pt;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 8px;
+    }
+    h2 {
+      font-size: 16pt;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+      margin-top: 24px;
+    }
+    h3 {
+      font-size: 13pt;
+      margin-top: 16px;
+    }
+    p {
+      margin: 8px 0;
+    }
+    ul {
+      margin: 8px 0 10px 20px;
+    }
+    li {
+      margin: 4px 0;
+    }
+    .box {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 10px 12px;
+      margin: 10px 0 14px 0;
+    }
+    .tip {
+      background: #fefce8;
+      border-left: 4px solid #ca8a04;
+      padding: 10px 12px;
+      margin: 10px 0 14px 0;
+    }
+    .grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+    }
+    .grid th, .grid td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .grid th {
+      background: #eff6ff;
+    }
+    code, pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+    pre {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 10pt;
+    }
+    .small {
+      font-size: 10pt;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <h1>Salesforce Interview Handbook</h1>
+  <p>This handbook restructures your interview notes into a clean revision document covering Salesforce basics, admin, support, Apex, Flow, LWC, integration, debugging, and interview-style answers.</p>
+
+  <h2>1. Salesforce Support Mindset</h2>
+  <div class="box">
+    <strong>ARIRWCF</strong>:
+    <ul>
+      <li><strong>Acknowledge</strong>: confirm the issue and business impact.</li>
+      <li><strong>Reproduce</strong>: try to reproduce the issue.</li>
+      <li><strong>Identify</strong>: isolate the root cause area.</li>
+      <li><strong>Recent Release</strong>: check recent deployments or config changes.</li>
+      <li><strong>Workaround</strong>: provide temporary business continuity if possible.</li>
+      <li><strong>Communicate</strong>: update users, manager, and stakeholders clearly.</li>
+      <li><strong>Fix</strong>: implement, validate, and document the permanent solution.</li>
+    </ul>
+  </div>
+
+  <h2>2. Core Salesforce Concepts</h2>
+  <table class="grid">
+    <tr><th>Salesforce Term</th><th>Meaning</th></tr>
+    <tr><td>Object</td><td>Like a table in database</td></tr>
+    <tr><td>Field</td><td>Like a column</td></tr>
+    <tr><td>Record</td><td>Like a row</td></tr>
+    <tr><td>User</td><td>Person using Salesforce</td></tr>
+    <tr><td>Queue</td><td>Shared bucket for team-owned work</td></tr>
+  </table>
+
+  <div class="box">
+    Example:
+    <ul>
+      <li><strong>Object</strong>: Lead</li>
+      <li><strong>Fields</strong>: Name, Email, Phone, Country</li>
+      <li><strong>Record</strong>: Rahul, rahul@gmail.com, 98765, India</li>
+    </ul>
+  </div>
+
+  <h3>Lead</h3>
+  <p>A Lead is a potential customer. It represents someone who has shown interest but is not yet a confirmed customer.</p>
+  <div class="box">
+    A website form submission like “I am interested in your product” becomes a Lead. If the lead is genuine, it may be converted into:
+    <ul>
+      <li><strong>Account</strong>: company/customer organization</li>
+      <li><strong>Contact</strong>: individual person</li>
+      <li><strong>Opportunity</strong>: potential sale/deal</li>
+    </ul>
+  </div>
+
+  <h3>Case</h3>
+  <p>A Case is a customer issue, support request, complaint, or service query.</p>
+  <div class="box">
+    Examples:
+    <ul>
+      <li>My payment failed</li>
+      <li>I cannot login</li>
+      <li>I need refund</li>
+    </ul>
+  </div>
+
+  <h3>Record</h3>
+  <p>A record is one saved entry in an object. One Lead is one Lead record. One Case is one Case record.</p>
+
+  <h3>Queue</h3>
+  <p>A Queue is a shared place where work waits until someone from a group takes ownership.</p>
+  <div class="box">
+    Examples:
+    <ul>
+      <li>India Sales Queue</li>
+      <li>Technical Support Queue</li>
+      <li>High Priority Case Queue</li>
+    </ul>
+  </div>
+
+  <h2>3. Assignment Rules</h2>
+  <p>Assignment Rules automatically route Lead or Case records to the right owner, either a user or a queue, based on conditions.</p>
+  <div class="box">
+    Example:
+    <ul>
+      <li>If Lead Country = India, assign to India Sales Queue</li>
+      <li>If Lead Country = USA, assign to US Sales User</li>
+      <li>If Case Priority = High, assign to High Priority Support Queue</li>
+    </ul>
+  </div>
+
+  <h3>Lead Assignment Flow</h3>
+  <pre>Customer fills form
+↓
+Salesforce creates Lead record
+↓
+Assignment Rule checks Lead Country
+↓
+Lead goes to India Sales Queue
+↓
+Sales user picks it and follows up</pre>
+
+  <h3>Case Assignment Flow</h3>
+  <pre>Customer raises complaint
+↓
+Salesforce creates Case record
+↓
+Assignment Rule checks Case Type/Priority
+↓
+Case goes to Support Queue
+↓
+Support agent picks it and resolves it</pre>
+
+  <h3>Interview Summary</h3>
+  <div class="box">
+    <ul>
+      <li><strong>Lead</strong> = possible customer</li>
+      <li><strong>Case</strong> = customer problem</li>
+      <li><strong>Record</strong> = one saved entry</li>
+      <li><strong>Queue</strong> = shared team bucket</li>
+      <li><strong>Assignment Rule</strong> = automatic routing logic</li>
+    </ul>
+  </div>
+
+  <h2>4. Relationships in Salesforce</h2>
+  <p>Relationship means connecting one object with another.</p>
+  <table class="grid">
+    <tr><th>Relationship Type</th><th>Meaning</th></tr>
+    <tr><td>Lookup</td><td>Loose relationship</td></tr>
+    <tr><td>Master-Detail</td><td>Strong parent-child relationship</td></tr>
+    <tr><td>Many-to-Many</td><td>Created using a junction object</td></tr>
+  </table>
+
+  <h2>5. Apex Fundamentals</h2>
+  <div class="box">
+    <strong>Apex</strong> is Salesforce’s Java-like backend programming language. It runs on the Salesforce server and is used when standard features are not enough.
+  </div>
+
+  <h3>Why Apex is Used</h3>
+  <ul>
+    <li>Custom business logic</li>
+    <li>Automation</li>
+    <li>Database operations</li>
+    <li>Integrations</li>
+    <li>Backend logic for UI</li>
+    <li>Complex validations</li>
+    <li>Batch/background processing</li>
+  </ul>
+
+  <h3>Where Apex is Used</h3>
+  <ul>
+    <li>Apex Classes</li>
+    <li>Apex Triggers</li>
+    <li>Batch Apex</li>
+    <li>Scheduled Apex</li>
+    <li>Queueable Apex</li>
+    <li>Future Methods</li>
+    <li>REST/SOAP services</li>
+    <li>Visualforce controllers</li>
+    <li>Backend methods for LWC/Aura</li>
+    <li>Invocable methods for Flow</li>
+  </ul>
+
+  <h3>Simple Apex Class</h3>
+  <pre>public class HelloWorld {
+
+    public static void sayHello() {
+        System.debug('Hello Salesforce');
+    }
+}</pre>
+
+  <h3>SOQL in Apex</h3>
+  <pre>public class AccountService {
+
+    public static List&lt;Account&gt; getAccounts() {
+        return [SELECT Id, Name FROM Account LIMIT 10];
+    }
+}</pre>
+
+  <h3>Apex Class vs Trigger</h3>
+  <table class="grid">
+    <tr><th>Apex Class</th><th>Apex Trigger</th></tr>
+    <tr><td>Reusable methods and business logic</td><td>Runs automatically when record is inserted, updated, deleted, etc.</td></tr>
+  </table>
+
+  <pre>trigger AccountTrigger on Account (before insert) {
+    for (Account acc : Trigger.new) {
+        acc.Name = acc.Name + ' - New';
+    }
+}</pre>
+
+  <h3>Apex Characteristics</h3>
+  <ul>
+    <li>Object-oriented</li>
+    <li>Strongly typed</li>
+    <li>Case-insensitive</li>
+    <li>Java-like syntax</li>
+    <li>Runs on Salesforce server</li>
+    <li>Multitenant-aware</li>
+    <li>Database integrated</li>
+    <li>Supports SOQL and SOSL</li>
+    <li>Supports DML operations</li>
+    <li>Governor limit controlled</li>
+    <li>Transaction based</li>
+    <li>Supports triggers</li>
+    <li>Supports asynchronous processing</li>
+    <li>Supports exception handling</li>
+    <li>Supports test classes</li>
+  </ul>
+
+  <h3>Governor Limits</h3>
+  <div class="box">
+    Salesforce is a multi-tenant platform. Multiple customers share the same infrastructure, so governor limits prevent one org from consuming too many resources.
+  </div>
+
+  <h3>Important Exceptions</h3>
+  <ul>
+    <li><strong>NullPointerException</strong>: accessing a null object</li>
+    <li><strong>DmlException</strong>: insert, update, delete, or upsert failed</li>
+    <li><strong>QueryException</strong>: SOQL returned no rows or too many rows for single sObject</li>
+    <li><strong>LimitException</strong>: governor limits exceeded</li>
+  </ul>
+
+  <h3>75% Code Coverage</h3>
+  <div class="tip">At least 75% Apex code coverage is required for production deployment.</div>
+
+  <h2>6. Apex CRUD Examples</h2>
+
+  <h3>Create Account</h3>
+  <pre>public static Account createAccount(String name, String phone) {
+    Account newAccount = new Account(
+        Name = name,
+        Phone = phone
+    );
+
+    insert newAccount;
+    return newAccount;
+}</pre>
+
+  <h3>Update Account</h3>
+  <pre>public static Account updateAccount(Id accountId, String newName, String newPhone) {
+    Account accountToUpdate = [
+        SELECT Id, Name, Phone
+        FROM Account
+        WHERE Id = :accountId
+        LIMIT 1
+    ];
+
+    accountToUpdate.Name = newName;
+    accountToUpdate.Phone = newPhone;
+
+    update accountToUpdate;
+    return accountToUpdate;
+}</pre>
+
+  <h3>Delete Account</h3>
+  <pre>public static void deleteAccount(Id accountId) {
+    Account accountToDelete = [
+        SELECT Id
+        FROM Account
+        WHERE Id = :accountId
+        LIMIT 1
+    ];
+
+    delete accountToDelete;
+}</pre>
+
+  <h3>Get Account By Id</h3>
+  <pre>public static Account getAccountById(Id accountId) {
+    return [
+        SELECT Id, Name, Phone
+        FROM Account
+        WHERE Id = :accountId
+        LIMIT 1
+    ];
+}</pre>
+
+  <h3>Get All Accounts</h3>
+  <pre>public static List&lt;Account&gt; getAllAccounts() {
+    return [
+        SELECT Id, Name, Phone
+        FROM Account
+    ];
+}</pre>
+
+  <h3>Important Terms</h3>
+  <ul>
+    <li><strong>Account</strong> = standard Salesforce object</li>
+    <li><strong>Id</strong> = special Salesforce data type for record IDs</li>
+    <li><strong>List&lt;Account&gt;</strong> = collection of account records</li>
+    <li><strong>SOQL</strong> = Salesforce query language</li>
+    <li><strong>insert/update/delete</strong> = DML operations</li>
+    <li><strong>static</strong> = method can be called using class name</li>
+  </ul>
+
+  <h2>7. Triggers, Trigger.new, and Bulkification</h2>
+
+  <h3>Trigger to Populate Description with Logged-in Username</h3>
+  <pre>trigger AccountTrigger on Account (before insert, before update) {
+    String currentUserName = UserInfo.getName();
+    for (Account acc : Trigger.new) {
+        acc.Description = 'Last Updated by: ' + currentUserName;
+    }
+}</pre>
+
+  <div class="box">
+    <strong>Trigger.new</strong> contains the new version of records currently being inserted, updated, or undeleted.
+  </div>
+
+  <h3>Bulkification</h3>
+  <p>Bulkification means writing Apex to handle multiple records efficiently in a single transaction.</p>
+
+  <h3>Bad Example</h3>
+  <pre>trigger AccountTrigger on Account (after insert) {
+
+    for (Account acc : Trigger.new) {
+
+        Contact c = new Contact(
+            LastName = 'Test',
+            AccountId = acc.Id
+        );
+
+        insert c;
+    }
+}</pre>
+
+  <h3>Good Example</h3>
+  <pre>trigger AccountTrigger on Account (after insert) {
+
+    List&lt;Contact&gt; contacts = new List&lt;Contact&gt;();
+
+    for (Account acc : Trigger.new) {
+        contacts.add(
+            new Contact(
+                LastName = 'Test',
+                AccountId = acc.Id
+            )
+        );
+    }
+
+    insert contacts;
+}</pre>
+
+  <h3>Bulkification Principles</h3>
+  <ul>
+    <li>Never use SOQL inside loops</li>
+    <li>Never use DML inside loops</li>
+    <li>Use collections</li>
+    <li>Think in batches, not in single records</li>
+  </ul>
+
+  <h3>Trigger to Update Half the Records</h3>
+  <pre>trigger AccountTrigger on Account (before insert, before update) {
+
+    Integer halfSize = Trigger.new.size() / 2;
+
+    for (Integer i = 0; i &lt; halfSize; i++) {
+        Trigger.new[i].Status__c = 'Activated';
+    }
+}</pre>
+
+  <h2>8. Collections in Apex</h2>
+  <table class="grid">
+    <tr><th>Collection</th><th>Meaning</th><th>Use</th></tr>
+    <tr><td>List</td><td>Ordered collection, duplicates allowed</td><td>When order matters or index access is needed</td></tr>
+    <tr><td>Set</td><td>Unique values only</td><td>When duplicates must be removed</td></tr>
+    <tr><td>Map</td><td>Key-value collection</td><td>Fast lookup using a key</td></tr>
+  </table>
+
+  <pre>List&lt;String&gt; names = new List&lt;String&gt;();
+names.add('Rahul');
+names.add('Priya');
+names.add('Rahul');</pre>
+
+  <pre>Set&lt;String&gt; names = new Set&lt;String&gt;();
+names.add('Rahul');
+names.add('Priya');
+names.add('Rahul');</pre>
+
+  <pre>Map&lt;Id, Account&gt; accountMap = new Map&lt;Id, Account&gt;();</pre>
+
+  <h2>9. Asynchronous Apex</h2>
+
+  <h3>Synchronous vs Asynchronous</h3>
+  <pre>Synchronous:
+Request starts
+↓
+Apex/Flow runs
+↓
+Work completes
+↓
+User gets response</pre>
+
+  <pre>Asynchronous:
+Request starts
+↓
+Job is submitted
+↓
+User gets response
+↓
+Background job runs later</pre>
+
+  <h3>Future Method</h3>
+  <pre>@future(callout=true)
+public static void sendAccountToExternalSystem(Id accountId) {
+    // HTTP callout logic
+}</pre>
+
+  <h3>Queueable Apex</h3>
+  <pre>public class AccountQueueJob implements Queueable, Database.AllowsCallouts {
+    private Id accountId;
+
+    public AccountQueueJob(Id accountId) {
+        this.accountId = accountId;
+    }
+
+    public void execute(QueueableContext context) {
+        // Logic or callout here
+    }
+}</pre>
+
+  <pre>System.enqueueJob(new AccountQueueJob(acc.Id));</pre>
+
+  <h3>Batch Apex</h3>
+  <pre>global class AccountBatchExample implements Database.Batchable&lt;SObject&gt; {
+
+    global Database.QueryLocator start(Database.BatchableContext bc) {
+        return Database.getQueryLocator(
+            'SELECT Id, Name, Description FROM Account'
+        );
+    }
+
+    global void execute(Database.BatchableContext bc, List&lt;Account&gt; scope) {
+        for (Account acc : scope) {
+            acc.Description = 'Updated by Batch';
+        }
+
+        update scope;
+    }
+
+    global void finish(Database.BatchableContext bc) {
+        System.debug('Batch completed');
+    }
+}</pre>
+
+  <pre>AccountBatchExample batchObj = new AccountBatchExample();
+Database.executeBatch(batchObj, 200);</pre>
+
+  <h3>Future vs Queueable vs Batch</h3>
+  <table class="grid">
+    <tr><th>Feature</th><th>Future</th><th>Queueable</th><th>Batch</th></tr>
+    <tr><td>Main use</td><td>Simple async task</td><td>Flexible async job</td><td>Large data processing</td></tr>
+    <tr><td>Data volume</td><td>Small</td><td>Small to medium</td><td>Large</td></tr>
+    <tr><td>Parameters</td><td>Primitive only</td><td>Complex allowed</td><td>Uses query/scope</td></tr>
+    <tr><td>Chaining</td><td>No</td><td>Yes</td><td>Can chain in finish</td></tr>
+    <tr><td>Monitoring</td><td>Limited</td><td>Job ID available</td><td>Job ID available</td></tr>
+  </table>
+
+  <h3>Batch Apex Test Class</h3>
+  <pre>@isTest
+public class AccountBatchExampleTest {
+
+    @isTest
+    static void testAccountBatch() {
+        List&lt;Account&gt; accList = new List&lt;Account&gt;();
+
+        for (Integer i = 0; i &lt; 10; i++) {
+            accList.add(new Account(Name = 'Test Account ' + i));
+        }
+
+        insert accList;
+
+        Test.startTest();
+
+        AccountBatchExample batchObj = new AccountBatchExample();
+        Database.executeBatch(batchObj, 5);
+
+        Test.stopTest();
+
+        List&lt;Account&gt; updatedAccounts = [
+            SELECT Id, Description
+            FROM Account
+            WHERE Id IN :accList
+        ];
+
+        for (Account acc : updatedAccounts) {
+            System.assertEquals('Updated by Batch', acc.Description);
+        }
+    }
+}</pre>
+
+  <h2>10. Flow Debugging</h2>
+  <p>Debugging Lightning Flow means testing the flow step by step to see which path it follows, what variable values are present, and where it fails.</p>
+  <pre>Setup
+↓
+Flows
+↓
+Open your Flow
+↓
+Click Debug
+↓
+Provide input values / select test record
+↓
+Run
+↓
+Check Debug Details panel</pre>
+
+  <h3>What to Check</h3>
+  <ul>
+    <li>Start condition matched or not</li>
+    <li>Variable values</li>
+    <li>Decision outcome selected</li>
+    <li>Get Records result</li>
+    <li>Create/Update/Delete result</li>
+    <li>Error message</li>
+    <li>Which element failed</li>
+  </ul>
+
+  <div class="tip">To restrict a Flow so other users cannot access it, use profile/permission-based access.</div>
+
+  <h2>11. Escalation Rules</h2>
+  <h3>Before Creating Escalation Rule</h3>
+  <ul>
+    <li>Queue or user to whom case should escalate</li>
+    <li>Email template if notification is needed</li>
+    <li>Business hours if escalation follows support hours</li>
+    <li>Case criteria such as Priority, Status, Type</li>
+  </ul>
+
+  <h3>How to Create Escalation Rule</h3>
+  <ol>
+    <li>Go to Setup</li>
+    <li>Search Escalation Rules</li>
+    <li>Click New</li>
+    <li>Enter rule name</li>
+    <li>Mark rule active</li>
+    <li>Save</li>
+    <li>Create Rule Entries</li>
+    <li>Add criteria</li>
+    <li>Choose business hours</li>
+    <li>Create escalation actions</li>
+    <li>Set time and notification/reassignment action</li>
+  </ol>
+
+  <div class="box">
+    Example:
+    <ul>
+      <li><strong>Rule Name</strong>: High Priority Case Escalation</li>
+      <li><strong>Rule Entry</strong>: Priority = High and Status != Closed</li>
+      <li><strong>Escalation Action</strong>: After 2 hours assign to Senior Support Queue and send email</li>
+    </ul>
+  </div>
+
+  <h2>12. Admin and Support Interview Answers</h2>
+
+  <h3>How do you rate yourself as Admin and Developer?</h3>
+  <div class="box">
+    As a developer, I would rate myself around 7 out of 10 because I have hands-on software development experience in Oracle and I am comfortable with coding, debugging, database concepts, and business logic. As a Salesforce Admin, I would rate myself around 5 to 6 out of 10 because I understand the core admin concepts like objects, fields, relationships, profiles, permission sets, flows, assignment rules, sharing rules, and basic security. I am still improving my practical Salesforce platform exposure, but I learn quickly because of my development background.
+  </div>
+
+  <h3>How would you handle two tickets if a new urgent one arrives?</h3>
+  <div class="box">
+    <ul>
+      <li>Check priority, SLA, and business impact of both tickets.</li>
+      <li>If the new ticket has higher impact, take it first.</li>
+      <li>Before switching, update manager on current ticket status.</li>
+      <li>If current ticket is almost done, confirm whether to finish it first.</li>
+      <li>Do not decide silently. Communicate clearly and follow agreed priority.</li>
+      <li>Return to previous ticket after the urgent issue is stabilized.</li>
+    </ul>
+  </div>
+
+  <h3>A user cannot see a record. What will you check?</h3>
+  <div class="box">
+    I will check OWD, role hierarchy, sharing rules, manual sharing, team sharing, profile object permission, permission sets, record ownership, and field-level security.
+  </div>
+
+  <h3>A user cannot edit a field. What will you check?</h3>
+  <div class="box">
+    I will check profile field-level security, permission set field access, page layout read-only setting, object edit permission, record-level access, validation rules, and record lock or approval process.
+  </div>
+
+  <h3>What is a Profile?</h3>
+  <div class="box">
+    Profile controls what a user can do in Salesforce. It controls object permissions, field permissions, app access, tab access, login hours, and IP restrictions.
+  </div>
+
+  <h2>13. SOQL Practice</h2>
+
+  <h3>Basic Queries</h3>
+  <pre>SELECT Id, Name
+FROM Account
+
+SELECT Id, FirstName, LastName, Email
+FROM Contact
+
+SELECT Id, CaseNumber, Status, Priority
+FROM Case
+
+SELECT Id, Name, StageName, Amount
+FROM Opportunity</pre>
+
+  <h3>WHERE Condition</h3>
+  <pre>SELECT Id, Name, BillingCountry
+FROM Account
+WHERE BillingCountry = 'India'
+
+SELECT Id, Name, Phone
+FROM Account
+WHERE Phone != null
+
+SELECT Id, Name, Email
+FROM Contact
+WHERE Email LIKE '%gmail.com'</pre>
+
+  <h3>AND / OR</h3>
+  <pre>SELECT Id, Name, BillingCountry, Industry
+FROM Account
+WHERE BillingCountry = 'India'
+AND Industry = 'Banking'
+
+SELECT Id, CaseNumber, Priority, Status
+FROM Case
+WHERE Priority = 'High'
+OR Status = 'Escalated'</pre>
+
+  <h3>ORDER BY / LIMIT</h3>
+  <pre>SELECT Id, Name, CreatedDate
+FROM Account
+ORDER BY CreatedDate DESC
+LIMIT 10</pre>
+
+  <h3>Date Queries</h3>
+  <pre>SELECT Id, Name, CreatedDate
+FROM Account
+WHERE CreatedDate = TODAY
+
+SELECT Id, Name, CreatedDate
+FROM Account
+WHERE CreatedDate = LAST_N_DAYS:7</pre>
+
+  <h3>Child-to-Parent</h3>
+  <pre>SELECT Id, Name, Email, Account.Name
+FROM Contact</pre>
+
+  <h3>Parent-to-Child</h3>
+  <pre>SELECT Id, Name,
+    (SELECT Id, Name, Email FROM Contacts)
+FROM Account</pre>
+
+  <h3>Aggregate Queries</h3>
+  <pre>SELECT COUNT()
+FROM Account
+
+SELECT Status, COUNT(Id)
+FROM Case
+GROUP BY Status
+
+SELECT StageName, SUM(Amount)
+FROM Opportunity
+GROUP BY StageName</pre>
+
+  <div class="tip">SOQL does not support <code>SELECT *</code>.</div>
+
+  <h2>14. LWC Fundamentals</h2>
+  <div class="box">
+    <strong>LWC</strong> (Lightning Web Component) is Salesforce’s frontend framework used to build reusable UI components using HTML and JavaScript.
+  </div>
+
+  <pre>accountInfo.html   -> UI
+accountInfo.js     -> logic
+accountInfo.js-meta.xml -> where component can be used</pre>
+
+  <pre>&lt;template&gt;
+    &lt;lightning-card title="Account Info"&gt;
+        &lt;p&gt;{accountName}&lt;/p&gt;
+    &lt;/lightning-card&gt;
+&lt;/template&gt;</pre>
+
+  <pre>import { LightningElement } from 'lwc';
+
+export default class AccountInfo extends LightningElement {
+    accountName = 'ABC Company';
+}</pre>
+
+  <h3>LWC Lifecycle Hooks</h3>
+  <ul>
+    <li>constructor()</li>
+    <li>connectedCallback()</li>
+    <li>render()</li>
+    <li>renderedCallback()</li>
+    <li>disconnectedCallback()</li>
+    <li>errorCallback()</li>
+  </ul>
+
+  <h3>Lightning Data Service</h3>
+  <p>LDS is used to work with Salesforce records without Apex. It automatically respects CRUD, field-level security, sharing rules, and caching.</p>
+
+  <h3>LDS Components</h3>
+  <ul>
+    <li>lightning-record-form</li>
+    <li>lightning-record-view-form</li>
+    <li>lightning-record-edit-form</li>
+  </ul>
+
+  <pre>&lt;lightning-record-form
+    record-id={recordId}
+    object-api-name="Account"
+    fields={fields}
+    mode="edit"&gt;
+&lt;/lightning-record-form&gt;</pre>
+
+  <h3>Communication Between Unrelated LWC Components</h3>
+  <div class="box">
+    Use <strong>Lightning Message Service (LMS)</strong>. One component publishes a message and another subscribes to it through a message channel.
+  </div>
+
+  <pre>import { LightningElement, wire } from 'lwc';
+import {
+    MessageContext,
+    subscribe,
+    unsubscribe
+} from 'lightning/messageService';
+
+import ACCOUNT_CHANNEL from '@salesforce/messageChannel/AccountMessageChannel__c';
+
+export default class AccountSubscriber extends LightningElement {
+    subscription = null;
+    selectedAccountId;
+
+    @wire(MessageContext)
+    messageContext;
+
+    connectedCallback() {
+        this.subscription = subscribe(
+            this.messageContext,
+            ACCOUNT_CHANNEL,
+            (message) => {
+                this.selectedAccountId = message.accountId;
+            }
+        );
+    }
+
+    disconnectedCallback() {
+        unsubscribe(this.subscription);
+        this.subscription = null;
+    }
+}</pre>
+
+  <h2>15. Platform Events and Change Data Capture</h2>
+  <table class="grid">
+    <tr><th>Feature</th><th>Platform Event</th><th>Change Data Capture</th></tr>
+    <tr><td>Meaning</td><td>Custom event created by developer/admin</td><td>Automatic event when record changes</td></tr>
+    <tr><td>Publishing</td><td>You decide when to publish</td><td>Salesforce publishes automatically</td></tr>
+    <tr><td>Object style</td><td>Ends with __e</td><td>Uses ChangeEvent objects</td></tr>
+    <tr><td>Example</td><td>Payment_Completed__e</td><td>AccountChangeEvent</td></tr>
+  </table>
+
+  <h3>Platform Event Publish Example</h3>
+  <pre>Order_Event__e eventObj = new Order_Event__e(
+    Order_Number__c = 'ORD-1001',
+    Status__c = 'Created'
+);
+
+Database.SaveResult result = EventBus.publish(eventObj);</pre>
+
+  <h3>Platform Event Trigger Example</h3>
+  <pre>trigger OrderEventTrigger on Order_Event__e (after insert) {
+    for (Order_Event__e eventObj : Trigger.new) {
+        System.debug('Order Number: ' + eventObj.Order_Number__c);
+        System.debug('Status: ' + eventObj.Status__c);
+    }
+}</pre>
+
+  <h3>CDC Trigger Example</h3>
+  <pre>trigger AccountChangeTrigger on AccountChangeEvent (after insert) {
+    for (AccountChangeEvent eventObj : Trigger.new) {
+        System.debug('Changed Account Ids: ' + eventObj.ChangeEventHeader.recordIds);
+        System.debug('Change Type: ' + eventObj.ChangeEventHeader.changeType);
+    }
+}</pre>
+
+  <h2>16. Integration Concepts</h2>
+  <h3>API Overview</h3>
+  <table class="grid">
+    <tr><th>API</th><th>Best For</th></tr>
+    <tr><td>REST API</td><td>Lightweight real-time integration using HTTP and JSON</td></tr>
+    <tr><td>SOAP API</td><td>Enterprise XML/WSDL contract-based integration</td></tr>
+    <tr><td>Bulk API</td><td>High-volume asynchronous data processing</td></tr>
+  </table>
+
+  <h3>REST API</h3>
+  <pre>GET /services/data/vXX.X/sobjects/Account/{Id}
+POST /services/data/vXX.X/sobjects/Lead
+PATCH /services/data/vXX.X/sobjects/Contact/{Id}</pre>
+
+  <h3>Connected App</h3>
+  <p>A Connected App allows external applications to connect to Salesforce using OAuth.</p>
+
+  <h3>Named Credential</h3>
+  <p>Named Credential stores endpoint URL and authentication details securely.</p>
+
+  <h3>Remote Site Setting</h3>
+  <p>Required to allow Apex callouts to external URLs unless Named Credential is used.</p>
+
+  <h3>Apex Callout</h3>
+  <pre>Http http = new Http();
+HttpRequest req = new HttpRequest();
+req.setEndpoint('callout:My_Named_Credential/accounts');
+req.setMethod('GET');
+
+HttpResponse res = http.send(req);
+System.debug(res.getBody());</pre>
+
+  <h3>Can Callouts Be Done From Triggers?</h3>
+  <div class="box">
+    Not directly in the recommended synchronous pattern. Use async Apex such as Future, Queueable, Batch, or Platform Events.
+  </div>
+
+  <h3>External ID and Upsert</h3>
+  <p>External ID is used to uniquely identify records coming from external systems. Upsert means insert if not found, update if found.</p>
+
+  <h3>Error Handling in Integration</h3>
+  <ul>
+    <li>Log request and response</li>
+    <li>Store failed payloads</li>
+    <li>Use retry mechanism carefully</li>
+    <li>Avoid duplicate processing</li>
+    <li>Use idempotent design</li>
+  </ul>
+
+  <h3>Strong Interview Answer Structure for Integration</h3>
+  <div class="box">
+    We integrated Salesforce with an external ERP system. When an Opportunity became Closed Won, Salesforce sent order details using REST API via Named Credential. The callout was done asynchronously using Queueable Apex. We used External ID to prevent duplicate orders and stored request/response logs in a custom object for troubleshooting.
+  </div>
+
+  <h2>17. Quick Interview Revision Points</h2>
+  <ul>
+    <li>Future is simple async, Queueable is more flexible, Batch is for large data volume.</li>
+    <li>REST is lightweight, SOAP is contract-based, Bulk is for high-volume async.</li>
+    <li>Platform Events are custom messages; CDC is automatic record-change eventing.</li>
+    <li>Profiles control user capabilities; permission sets extend access.</li>
+    <li>Queues are shared work buckets; assignment rules route records automatically.</li>
+    <li>Triggers should be bulkified and should avoid SOQL/DML inside loops.</li>
+    <li>Flows can be debugged from Flow Builder using debug details.</li>
+    <li>LDS is used for simple record access in LWC without Apex.</li>
+  </ul>
+
+  <h2>18. Final Interview Notes</h2>
+  <div class="box">
+    If asked about technical support, answer with structure:
+    <ul>
+      <li>Understand business impact</li>
+      <li>Reproduce the issue</li>
+      <li>Check recent release or config changes</li>
+      <li>Isolate whether issue is security, data, automation, or integration</li>
+      <li>Provide workaround if needed</li>
+      <li>Communicate clearly and document the root cause</li>
+    </ul>
+  </div>
+
+  <p class="small">Prepared from user-provided Salesforce interview notes and structured for revision and interview use.</p>
+</body>
+</html>
