@@ -3,6 +3,7 @@ package com.example.transactiondemo.common;
 import com.example.transactiondemo.account.AccountNotFoundException;
 import com.example.transactiondemo.account.InsufficientBalanceException;
 import com.example.transactiondemo.account.InvalidTransferException;
+import com.example.transactiondemo.dispatch.routing.NoAvailableAgentException;
 import com.example.transactiondemo.dispatch.service.DispatchResourceNotFoundException;
 import com.example.transactiondemo.dispatch.service.InvalidDispatchOperationException;
 import org.springframework.http.HttpStatus;
@@ -27,7 +28,12 @@ public class GlobalExceptionHandler {
         return buildError(HttpStatus.NOT_FOUND, List.of(ex.getMessage()));
     }
 
-    @ExceptionHandler({InsufficientBalanceException.class, InvalidTransferException.class, InvalidDispatchOperationException.class})
+    @ExceptionHandler({
+            InsufficientBalanceException.class,
+            InvalidTransferException.class,
+            InvalidDispatchOperationException.class,
+            NoAvailableAgentException.class
+    })
     public ResponseEntity<ApiErrorResponse> handleBadRequest(RuntimeException ex) {
         return buildError(HttpStatus.BAD_REQUEST, List.of(ex.getMessage()));
     }

@@ -10,6 +10,14 @@ GET http://localhost:8080/orders
 ### List assigned orders
 GET http://localhost:8080/orders?status=ASSIGNED
 
+### Suggest an agent for an order
+POST http://localhost:8080/orders/ORD-001/suggest
+
+### To try AI routing instead of rule-based:
+### 1. Set LLM_API_KEY in your environment.
+### 2. Change routing.strategy=ai in application.properties.
+### 3. Restart the backend and call the same suggest endpoint.
+
 ### Create order
 POST http://localhost:8080/orders
 Content-Type: application/json
